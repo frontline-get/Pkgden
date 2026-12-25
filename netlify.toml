@@ -1,0 +1,7 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
+# No framework or package manager: the build only gathers the page and the
+# config folder, so /config/config.json is served straight from the repo file.
+[build]
+  command = "rm -rf dist && mkdir dist && cp index.html dist/ && cp -r config dist/"
+  publish = "dist"
