@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pkgden: config.json</title>
+<meta name="description" content="Conteúdo do config/config.json do Pkgden.">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@400;600&display=swap">
+<style>
+  :root {
+    --paper: #e6ece8;
+    --ink: #18302a;
+    --muted: #4c645c;
+    --rule: #b4c3bb;
+    --accent: #a03f1f;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: clamp(1.25rem, 5vw, 4rem);
+    background: var(--paper);
+    color: var(--ink);
+    font: 400 0.95rem/1.7 "Red Hat Mono", ui-monospace, Menlo, Consolas, monospace;
+  }
+  main { max-width: 60rem; }
+  .name { margin: 0; color: var(--muted); }
+  h1 { margin: 0; font-size: clamp(1.25rem, 5.4vw, 3rem); font-weight: 600; line-height: 1.25; letter-spacing: -0.03em; }
+  h1 a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 0.2em; text-decoration-color: var(--rule); }
+  h1 a:hover { color: var(--accent); text-decoration-color: currentColor; }
+  button {
+    margin: 1.25rem 0 2rem;
+    padding: 0.55rem 1rem;
+    border: 1px solid var(--ink);
+    border-radius: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+  }
+  button:hover { background: var(--ink); color: var(--paper); }
+  button:active { transform: translateY(1px); }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+  #status { margin: 0; padding-top: 1.5rem; border-top: 1px solid var(--rule); color: var(--muted); }
+  #status.error { color: var(--accent); }
+  pre { margin: 0; padding-top: 1.5rem; border-top: 1px solid var(--rule); overflow-x: auto; font: inherit; }
+  #status:not([hidden]) + pre { border-top: 0; }
+  .key { font-weight: 600; }
+  .value { color: var(--accent); }
+</style>
+</head>
+<body>
+<main>
+  <p class="name">Pkgden</p>
+  <h1><a href="/config/config.json">/config/config.json</a></h1>
+  <button type="button" id="copy">Copiar link</button>
+  <p id="status" role="status">Carregando…</p>
+  <pre id="json" tabindex="0" aria-label="Conteúdo do config.json" hidden></pre>
+</main>
+<script>
+  const ROUTE = "/config/config.json";
+  const statusEl = document.getElementById("status");
+  const jsonEl = document.getElementById("json");
+  const copyEl = document.getElementById("copy");
+
+  function fail(message) {
+    statusEl.textContent = message;
+    statusEl.className = "error";
+    statusEl.hidden = false;
+  }
+
+  // Shows the file's own text, wrapping each string in a span for colour.
+  function show(text) {
+    let last = 0;
+    for (const match of text.matchAll(/"(?:\\.|[^"\\])*"/g)) {
+      const end = match.index + match[0].length;
+      const span = document.createElement("span");
+      span.className = /^\s*:/.test(text.slice(end)) ? "key" : "value";
+      span.textContent = match[0];
+      jsonEl.append(text.slice(last, match.index), span);
+      last = end;
+    }
+    jsonEl.append(text.slice(last));
+    jsonEl.hidden = false;
+  }
+
+  async function load() {
+    let text;
+    try {
+      const response = await fetch(ROUTE);
+      if (!response.ok) throw new Error(response.status);
+      text = await response.text();
+    } catch {
+      fail("Não foi possível carregar o arquivo. Recarregue a página para tentar de novo.");
+      return;
+    }
+    show(text);
+    try {
+      JSON.parse(text);
+      statusEl.hidden = true;
+    } catch {
+      fail("O arquivo não é um JSON válido. Confira a sintaxe.");
+    }
+  }
+
+  copyEl.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(new URL(ROUTE, location.href).href);
+      copyEl.textContent = "Link copiado";
+    } catch {
+      copyEl.textContent = "Não foi possível copiar";
+    }
+    setTimeout(() => { copyEl.textContent = "Copiar link"; }, 2000);
+  });
+
+  load();
+</script>
+</body>
+</html>
