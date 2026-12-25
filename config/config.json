@@ -1,0 +1,42 @@
+{
+  "pipIndexes": [],
+  "shortcuts": {
+    "py": "python3",
+    "python": "python3",
+    "py3": "python3"
+  },
+  "commands": {
+    "pip": {
+      "install": "install",
+      "package": "py3-{name}",
+      "names": {
+        "pyyaml": "py3-yaml",
+        "opencv-python": "py3-opencv",
+        "opencv-python-headless": "py3-opencv",
+        "psycopg2-binary": "py3-psycopg2",
+        "python-dateutil": "py3-dateutil",
+        "python-dotenv": "py3-dotenv",
+        "pytz": "py3-tz",
+        "pyjwt": "py3-jwt",
+        "pyopengl": "py3-opengl",
+        "pyqt5": "py3-qt5"
+      }
+    },
+    "pip3": {
+      "install": "install",
+      "package": "py3-{name}",
+      "names": {
+        "pyyaml": "py3-yaml",
+        "opencv-python": "py3-opencv",
+        "opencv-python-headless": "py3-opencv",
+        "psycopg2-binary": "py3-psycopg2",
+        "python-dateutil": "py3-dateutil",
+        "python-dotenv": "py3-dotenv",
+        "pytz": "py3-tz",
+        "pyjwt": "py3-jwt",
+        "pyopengl": "py3-opengl",
+        "pyqt5": "py3-qt5"
+      }
+    }
+  }
+}
